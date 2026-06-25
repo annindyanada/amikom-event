@@ -16,8 +16,8 @@ class DashboardController extends Controller
         $total_events = Event::count();
         $total_users = User::count();
         // total_income menjumlahkan kolom total_price dari tabel transaksi yang sudah sukses
-        $total_income = Transaction::where('status', 'Success')->sum('total_price');
-        $pending_orders = Transaction::where('status', 'Pending')->count();
+        $total_income = Transaction::whereIn('status', ['success', 'settlement'])->sum('total_price');
+        $pending_orders = Transaction::where('status', 'pending')->count();
 
         // Mengambil 5 transaksi terbaru untuk tabel bawah
         $latest_transactions = Transaction::latest()->limit(5)->get();

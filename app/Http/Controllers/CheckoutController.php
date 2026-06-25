@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Event;
+use App\Models\Category;
 use App\Models\Transaction;
 use App\Services\MidtransService;
 use Illuminate\Http\Request;
@@ -16,7 +17,7 @@ class CheckoutController extends Controller
 
     public function create(Event $event)
     {
-        $categories = \App\Models\Category::all();
+        $categories = Category::all();
 
         return view('checkout.create', compact('event', 'categories'));
     }
@@ -96,6 +97,7 @@ class CheckoutController extends Controller
 
     public function payment(string $order_id)
     {
+        $categories = Category::all();
         $transaction = Transaction::with('event')
             ->where('order_id', $order_id)
             ->firstOrFail();
@@ -106,11 +108,12 @@ class CheckoutController extends Controller
                 ->with('error', 'Snap Token untuk transaksi ini belum tersedia.');
         }
 
-        return view('checkout.payment', compact('transaction'));
+        return view('checkout.payment', compact('transaction', 'categories'));
     }
 
     public function success(string $order_id)
     {
+        $categories = Category::all();
         $transaction = Transaction::with('event')
             ->where('order_id', $order_id)
             ->firstOrFail();
@@ -131,6 +134,6 @@ class CheckoutController extends Controller
                 ->with('error', 'Transaksi tidak ditemukan atau gagal diproses oleh sistem pembayaran.');
         }
 
-        return view('checkout.success', compact('transaction'));
+        return view('checkout.success', compact('transaction', 'categories'));
     }
 }

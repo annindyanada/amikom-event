@@ -44,6 +44,7 @@
             </thead>
             <tbody class="divide-y border-t">
                 @forelse($latest_transactions as $trx)
+                @php($status = strtolower($trx->status))
                 <tr class="hover:bg-slate-50 transition">
                     <td class="px-8 py-6">
                         <p class="font-bold uppercase tracking-wide text-sm">{{ $trx->customer_name }}</p>
@@ -51,7 +52,7 @@
                     </td>
                     <td class="px-8 py-6 font-medium text-slate-600">{{ $trx->event->title ?? '-' }}</td>
                     <td class="px-8 py-6">
-                        <span class="px-3 py-1 {{ $trx->status == 'Success' ? 'bg-green-100 text-green-700' : 'bg-orange-100 text-orange-700' }} rounded-lg text-xs font-bold uppercase">
+                        <span class="px-3 py-1 {{ in_array($status, ['success', 'settlement']) ? 'bg-green-100 text-green-700' : 'bg-orange-100 text-orange-700' }} rounded-lg text-xs font-bold uppercase">
                             {{ $trx->status }}
                         </span>
                     </td>
